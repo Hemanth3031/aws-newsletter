@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AWS Newsletter Subscription</title>
+</head>
+
+<body>
+
+    <h2>Subscribe to Newsletter</h2>
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter Email"
+    >
+
+    <button onclick="subscribe()">
+        Subscribe
+    </button>
+
+    <p id="msg"></p>
+
+<script>
+
+async function subscribe() {
+
+    const email =
+        document.getElementById("email").value;
+
+    try {
+
+        const response = await fetch(
+            "https://qjave59u36.execute-api.eu-north-1.amazonaws.com/prod/subscribe",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    email: email
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        document.getElementById("msg").innerText =
+            data.message;
+
+    } catch (error) {
+
+        document.getElementById("msg").innerText =
+            "Error: " + error;
+    }
+}
+
+</script>
+
+</body>
+</html>
